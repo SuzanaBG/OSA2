@@ -1,0 +1,160 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #e9c1b9;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  padding: 2rem;
+}
+
+.card {
+  display: flex;
+  background-color: #f2cbc5;
+  box-shadow: -15px 15px 40px rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.nome {
+  font-size: 5rem;
+  font-weight: bold;
+}
+
+.preco {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #000;
+  padding-left: 1%
+}
+
+.descricao {
+ font-size: 1.4rem;
+ padding-left: 1%
+}
+
+.card p {
+  margin: 0.5rem 0;
+  max-width: 500px;
+  text-align: justify;
+}
+
+.wrapper {
+  display: inline-block;
+  margin-right: 10px;
+  position: relative;
+  margin-top: 5%;
+}
+
+.input {
+  display: none;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: bold;
+  padding-left: 28px;
+  position: relative;
+  font-size: 1.4rem;
+}
+
+  .label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: rgb(126, 110, 110);
+  transition: all 0.3s ease;
+}
+
+.input:checked + .label::before {
+  background-color: #dfa300;
+}
+
+
+.qtd {
+  appearance: none; 
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 0.4rem;
+  border-radius: 16px;
+  margin-top: 2rem;
+  font-size: 1.4rem;
+  font-weight: bold;
+  background-color: rgb(126, 110, 110);
+  height: 40px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 30px;
+}
+
+.botao {
+  margin-top: 1.5rem;
+  background-color: #BBB591;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 30px;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.botao:hover {
+  background-color: #a3b08c;
+}
+
+.imagemCamisa {
+  max-width: 60%;
+  background-color: #FFB28E;
+  border-radius: 30px;
+}
+
+.divImagem {
+  background-color: #FFB28E;
+}
+
+.imagemCanto {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 100px;
+  z-index: 999;
+  pointer-events: none;
+}
+
+.botaoVoltar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  font-size: 24px;
+  background: linear-gradient(135deg, #FFB28E, #ffddb0);
+  color: #333;
+  border: none;
+  border-radius: 30px;
+  box-shadow: -10px 10px 30px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 1000;
+}
+
+.botaoVoltar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
