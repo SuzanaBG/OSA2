@@ -1,5 +1,5 @@
 import React from 'react';
-import { CarrinhoProvider } from './context/CarrinhoContext';
+import { CarrinhoProvider } from './context/CarrinhoContextUniformes';
 import Routers from './routes/Routers'; 
 
 function App() {

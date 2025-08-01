@@ -1,15 +1,47 @@
+.container-uniformes {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.botao-voltar-uniformes {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  font-size: 30px;
+  background: #ffffff;
+  color: #333;
+  border: none;
+  border-radius: 15px;
+  box-shadow: 3px 7px 14px rgba(0, 0, 0, 0.582);
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.botao-voltar-uniformes:hover {
+  transform: scale(1.05);
+}
+
 .container {
   display: flex;
   height: 100vh;
-  padding: 1rem;
+  background-color: #E0E0E0;
 }
 
 .menu {
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
-  overflow-y: auto; 
+  overflow-y: auto;
   padding: 1rem;
+  padding-top: 80px;
+  padding-bottom: 120px;
   box-sizing: border-box;
 }
 
@@ -31,30 +63,35 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background-color: #da8c8c;
+  background-color: #FFFFFF;
   border: none;
   padding: 1rem;
   border-radius: 1rem;
   font-size: 1.2rem;
-  box-shadow: 2px 4px 6px rgba(0,0,0,0.2);
+  box-shadow: 3px 7px 14px rgba(0, 0, 0, 0.582);
   cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: #b8b7b7;
 }
 
 .menu-item.selected {
-  background-color: #d67272;
+  background-color: #b8b7b7;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
-
 
 .icone-botao {
   width: 244px;
   height: 244px;
-  margin-right: 8px;
+  margin-bottom: 8px;
   vertical-align: middle;
 }
 
 .conteudo {
   flex: 1;
-  padding: 0 2rem;
+  padding: 2rem;
   overflow-y: auto;
 }
 
@@ -81,28 +118,31 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
   gap: 6.4rem;
+  margin-bottom: 120px;
 }
 
 .card {
-  background-color: #c5b996;
+  background-color: #FFFFFF;
   border-radius: 1rem;
   border: none;
   padding: 1rem;
   position: relative;
-  box-shadow: 2px 4px 8px rgba(0,0,0,0.2);
+  box-shadow: 3px 7px 14px rgba(0, 0, 0, 0.582);
   text-align: center;
+  cursor: pointer;
 }
 
 .imagem {
   max-width: 100%;
   height: auto;
+  border-radius: 0.5rem;
 }
 
 .tag {
   position: absolute;
   top: 10px;
   right: 10px;
-  background-color: #d97d87;
+  background-color: #CA7C4C;
   color: white;
   padding: 0.3rem 0.8rem;
   border-radius: 1rem;
@@ -112,6 +152,7 @@
 .nome {
   font-weight: bold;
   margin-top: 1rem;
+  font-size: 1.1rem;
 }
 
 .preco {
@@ -119,10 +160,65 @@
   color: #000;
 }
 
-.imagem-canto-direito {
-  position: fixed;
-  bottom: 20px;  
-  right: 20px;   
-  width: 100px;  
-  height: auto;
+@media (max-width: 1024px) {
+  .icone-botao {
+    width: 120px;
+    height: 120px;
+  }
+
+  .menu {
+    gap: 1.5rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .titulo {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .menu {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+    gap: 1rem;
+    padding: 0.5rem;
+    padding-top: 80px;
+    padding-bottom: 0.5rem;
+  }
+
+  .menu-item {
+    flex-shrink: 0;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .icone-botao {
+    width: 80px;
+    height: 80px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .conteudo {
+    padding: 1rem;
+    padding-top: 80px;
+  }
+
+  .titulo {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
 }

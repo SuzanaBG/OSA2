@@ -1,4 +1,5 @@
 import React, { createContext, useState, useEffect } from 'react';
+import { qtdDisponivel } from '../components/fetchUniformes';
 
 export const CarrinhoContext = createContext();
 
@@ -16,21 +17,31 @@ export const CarrinhoProvider = ({ children }) => {
     localStorage.setItem('carrinho', JSON.stringify(carrinho));
   }, [carrinho]);
 
-const adicionarAoCarrinho = (id_uniforme, id_estoque, quantidade) => {
+const adicionarAoCarrinho = async (id_uniforme, id_estoque, quantidade) => {
   const itemExistente = carrinho.find(item => item.id_estoque === id_estoque);
 
   if (itemExistente) {
-    // Atualiza quantidade se já existir
+    const novaQuantidade = itemExistente.quantidade + quantidade;
+
+    const estoque = await qtdDisponivel(id_estoque)
+    const qtdEstoque = estoque.Qtd_estoque
+
+    console.log(qtdEstoque)
+
+    if (novaQuantidade > qtdEstoque) {
+      alert("Você atingiu o limite máximo do estoque");
+      return; 
+    }
+
     setCarrinho(carrinho.map(item =>
       item.id_estoque === id_estoque
-        ? { ...item, quantidade: item.quantidade + quantidade }
+        ? { ...item, quantidade: novaQuantidade }
         : item
     ));
   } else {
-    // Adiciona novo item ao carrinho
     setCarrinho([...carrinho, { id_uniforme, id_estoque, quantidade }]);
   }
-};
+}
 
 
 const removerDoCarrinho = (id_estoque) => {

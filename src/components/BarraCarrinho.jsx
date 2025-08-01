@@ -1,10 +1,10 @@
 import React, { useContext } from 'react';
-import { CarrinhoContext } from '../context/CarrinhoContext';
+import { CarrinhoContext } from '../context/CarrinhoContextUniformes';
 import { useNavigate } from 'react-router-dom';
 import '../styles/BarraCarrinho.css';
 
 export default function BarraCarrinho({ produtos }) {
-const { carrinho, adicionarAoCarrinho, removerDoCarrinho, removerQuantidadeDoCarrinho } = useContext(CarrinhoContext);
+  const { carrinho, adicionarAoCarrinho, removerDoCarrinho, removerQuantidadeDoCarrinho } = useContext(CarrinhoContext);
   const navigate = useNavigate();
 
   const itensNoCarrinho = carrinho.filter(item => item.quantidade > 0);
@@ -27,29 +27,34 @@ const { carrinho, adicionarAoCarrinho, removerDoCarrinho, removerQuantidadeDoCar
 
           return (
             <div key={index} className="item-carrinho">
-              <img src={produto.Img} alt={produto.Nome} className="img-produto"/>
+              <img src={produto.Img} alt={produto.Nome} className="img-produto" />
               <div className="info">
-                <p>{produto.Nome}</p>
-                <p>R${produto.Preço},00</p>
+                <p className="info-nome">{produto.Nome}</p>
+                <p className="info-preco">R${produto.Preço.toFixed(2)}</p>
               </div>
-              <button onClick={() => removerQuantidadeDoCarrinho(item.id_estoque, 1)}>➖</button>
-              <span>{item.quantidade}</span>
-              <button onClick={() => adicionarAoCarrinho(item.id_uniforme, item.id_estoque, 1)}>➕</button>
-              <button onClick={() => removerDoCarrinho(item.id_estoque)}>🗑️</button>
+              <div className="controles-item">
+                <button onClick={() => removerQuantidadeDoCarrinho(item.id_estoque, 1)} className="botao-controle">－</button>
+                <span>{item.quantidade}</span>
+                <button onClick={() => adicionarAoCarrinho(item.id_uniforme, item.id_estoque, 1)} className="botao-controle">＋</button>
+                <button onClick={() => removerDoCarrinho(item.id_estoque)} className="botao-remover">🗑️</button>
+              </div>
             </div>
           );
         })}
       </div>
 
-      <div className="resumo">
-        <p>Total: <strong>R$ {total},00</strong></p>
-        <div className="botoes">
+      <div className="resumo-e-acoes">
+        <div className="acoes-carrinho">
           <button className="botao-visualizar" onClick={() => navigate('/carrinho')}>
             Visualizar
           </button>
-          <button className="botao-pagar" onClick={() => navigate('/pagamento')}>
+          <button className="botao-pagar" onClick={() => navigate('/informacoes')}>
             Pagar!
           </button>
+        </div>
+        <div className="resumo-total">
+          <p>Total</p>
+          <p><strong>R$ {total.toFixed(2)}</strong></p>
         </div>
       </div>
     </div>
